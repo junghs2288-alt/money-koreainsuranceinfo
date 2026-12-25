@@ -1,0 +1,28 @@
+{
+  "name": "생활지원금 노트",
+  "name_en": "Living Money Note",
+  "tagline": "받을 돈 챙기고 내는 돈 줄이는 생활 브리프",
+  "description": "정부지원금, 적금, 세액공제, 교통비·자동차세처럼 생활 속 돈 제도를 공식 자료로 확인해 정리하는 한국어 정보 매거진.",
+  "base_url": "https://money.koreainsuranceinfo.com",
+  "lang": "ko",
+  "locale": "ko_KR",
+  "adsense_client": "ca-pub-8744625866268565",
+  "google_site_verification": "K3uAX1Qd97mMXyW4a2TBlRcNIQRsPePzTcAJuoexDns",
+  "ga4_measurement_id": "",
+  "email": "junghs2288@gmail.com",
+  "author": "생활지원금 노트 편집부",
+  "author_note": "정부 부처 보도자료와 법령·공식 안내를 먼저 확인해, 신청 전에 알아야 할 숫자와 기간만 정리합니다.",
+  "founded": "2026-12-25",
+  "categories": [
+    {
+      "slug": "support",
+      "name": "지원금·적립",
+      "desc": "근로장려금, 내일배움카드, 실업급여, 육아휴직, 기초연금처럼 직접 받을 수 있는 지원 제도를 정리합니다."
+    },
+    {
+      "slug": "tax",
+      "name": "세금·절약",
+      "desc": "ISA, 연금저축 세액공제, 자동차세 연납, 교통비 환급처럼 내는 돈을 줄이는 제도를 다룹니다."
+    }
+  ]
+}
