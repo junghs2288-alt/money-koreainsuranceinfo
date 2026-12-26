@@ -262,8 +262,8 @@ def reading_char_count(plain: str) -> int:
 
 
 def reading_minutes(chars: int) -> int:
-    """한국어: 공백 제외 글자 수 ÷ 500자/분 (최소 1분)."""
-    return max(1, round(chars / 500))
+    """한국어: 공백 제외 글자 수 ÷ 400자/분 (올림, 최소 1분) — 글마다 실제 분량에서 자동 계산."""
+    return max(1, -(-chars // 400))
 
 
 FAQ_SECTION_RE = re.compile(r"^##\s+.*(?:FAQ|자주 묻는|frequently asked|questions people ask).*$", re.I)
@@ -760,7 +760,7 @@ def build() -> int:
             site, title=f'{c["name"]} | {site["name"]}',
             description=f'{c["name"]} — {c["desc"]}', canonical=canonical,
             og_type="website", og_image="/assets/images/og-default.jpg", jsonld=ld,
-            noindex=len(cposts) < 5,
+            noindex=len(cposts) < 2,
         )
         write(f'category/{c["slug"]}/index.html',
               page_shell(site, head_html=head, active=c["slug"], main_html=main))
@@ -1063,7 +1063,7 @@ def build() -> int:
     ]
     for c in site["categories"]:
         cposts = [p for p in posts_sorted if p["category"] == c["slug"]]
-        if len(cposts) < 5:
+        if len(cposts) < 2:
             continue  # 글 5편 미만(noindex) 카테고리는 사이트맵에서 제외
         urls.append((f'{base}/category/{c["slug"]}/', max(p["_updated"] for p in cposts), "weekly", "0.7"))
     urls.append((f"{base}/articles/", latest_date, "daily", "0.6"))
