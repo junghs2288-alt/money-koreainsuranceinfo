@@ -165,6 +165,8 @@ def _hub_main(in_article_ad_html: str) -> str:
         '<li><a href="/posts/2027-pension-savings-tax-credit-guide/">연금저축·IRP 900만 원 세액공제, 2027년 청년 16.5%는 누가 받나?</a></li>'
         '<li><a href="/posts/2027-earned-income-tax-credit-guide/">근로장려금·자녀장려금 최대 360만 원, 내 소득으로 받을 수 있을까?</a></li>'
         '<li><a href="/posts/2027-isa-account-tax-guide/">생산적금융 ISA vs 일반 ISA — 2027년 비과세·한도 비교</a></li>'
+        '<li><a href="/posts/2027-national-learning-card-guide/">국민내일배움카드 300만 원 받는 법 — 자부담금과 신청 조건</a></li>'
+        '<li><a href="/posts/2027-unemployment-benefit-guide/">실업급여 하한 하루 68,480원, 수급 조건과 몇 달 받는지 정리</a></li>'
         '</ul>\n'
         '  </div>\n'
         '</section>'
@@ -564,6 +566,7 @@ def _cert_dday_main(site: dict, in_article_ad_html: str) -> str:
       <li>목표 공부 시간은 출제 범위와 기출 회차 수를 기준으로 잡고, 하루 가능 시간보다 권장 분량이 크면 목표를 줄이거나 하루 시간을 늘리세요.</li>
       <li>공부 가능 주수는 주말을 포함한 달력일 기준입니다. 주말에 몰아서 할 계획이면 평일 권장량을 따로 계산해 두세요.</li>
     </ul>
+    <p>자격증 응시료·학원비가 부담되면 <a href="/posts/2027-national-learning-card-guide/">국민내일배움카드(최대 300만 원)</a>와 <a href="/posts/2027-unemployment-benefit-guide/">실업급여</a> 제도도 함께 확인하세요.</p>
 
     <h2>자주 묻는 질문</h2>
     {_faq_html(CERT_DDAY_FAQ)}
