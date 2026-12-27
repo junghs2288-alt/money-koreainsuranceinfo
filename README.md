@@ -11,6 +11,7 @@
 
 ```
 build.py               정적 사이트 생성기 (의존성 0)
+calculator_pages.py    무료 계산기 페이지 생성 모듈 (build.py 에서 import)
 content/
   site.json            사이트 설정·카테고리·AdSense·연락처
   posts.json           글 목록 (배열) — 새 글은 여기에 추가
@@ -21,9 +22,17 @@ static/
   favicon.svg
   assets/
     style.css, main.js
+    calculators/       무료 계산기 JS (net-salary.js, cert-dday.js, salary-tax-table-2026.js)
     images/            표지·OG·파비콘 이미지
 dist/                  빌드 산출물 (.gitignore, Cloudflare Pages가 생성)
 ```
+
+## 무료 계산기 (2026-12-27 추가)
+
+- `/calculators/` — 허브 (두 계산기 소개)
+- `/calculators/net-salary/` — 연봉·월급 실수령액 계산기: 2026년 4대보험 요율(국민연금 4.75%·건강보험 3.595%·장기요양 13.14%·고용보험 0.9%) + 국세청 근로소득 간이세액표(2026.2.27. 개정, 7,106칸) + 자녀세액공제 + 지방소득세 10%. 100% 클라이언트 JS.
+- `/calculators/cert-dday/` — 자격증 시험 D-day·접수 일정 계산기: 시험일·원서접수 마감일·공부 시작일·목표 시간 입력 → 접수 D-day / 시험 D-day / 공부 가능 주수 / 일일 권장 분량 + 즐겨찾기(localStorage) + 월 달력. 공식 일정은 지어내지 않음.
+- 두 페이지 모두 기존 `head_block`·`page_shell`·AdSense 슬롯 `6550255881`을 그대로 쓰고, 헤더 내비 `계산기`, 홈 상단 `무료 계산기` 섹션, `sitemap.xml`에 포함됩니다.
 
 ## 새 글 추가하기 (n8n / 무료 AI 자동 발행용)
 

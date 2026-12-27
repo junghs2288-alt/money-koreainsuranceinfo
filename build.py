@@ -24,6 +24,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
 
+import calculator_pages
+
 ROOT = Path(__file__).resolve().parent
 CONTENT_DIR = ROOT / "content"
 STATIC_DIR = ROOT / "static"
@@ -397,6 +399,8 @@ def pick_related(post: dict, posts_sorted: list[dict], limit: int = 3) -> list[d
 # ---------------------------------------------------------------------------
 
 FOOTER_LINKS = [
+    ("/calculators/net-salary/", "실수령액 계산기"),
+    ("/calculators/cert-dday/", "자격증 D-day 계산기"),
     ("/about/", "소개"),
     ("/privacy/", "개인정보처리방침"),
     ("/contact/", "문의"),
@@ -485,6 +489,7 @@ def header_block(site: dict, active: str) -> str:
     links = [nav_link("/", "홈", "home")]
     for c in cats:
         links.append(nav_link(f'/category/{c["slug"]}/', c["name"], c["slug"]))
+    links.append(nav_link("/calculators/", "계산기", "calculators"))
     links.append(nav_link("/search/", "검색", "search"))
 
     return (
@@ -728,6 +733,7 @@ def build() -> int:
 
     home_main = (
         hero
+        + calculator_pages.home_calc_section()
         + '\n<section class="section wrap" aria-labelledby="latest-title">\n'
         '  <div class="section-head"><h2 id="latest-title">최신 글</h2>'
         '<div class="section-links"><a class="section-more" href="/articles/">전체 글 보기 <span aria-hidden="true">→</span></a>'
@@ -1038,6 +1044,14 @@ def build() -> int:
         write(f'{pg["slug"]}/index.html',
               page_shell(site, head_html=head, active=pg["slug"], main_html=main))
 
+    # ---- 무료 계산기 (허브 · 실수령액 · 자격증 D-day) ----------------------
+    calc_pages_out, calc_sitemap = calculator_pages.calculator_pages(
+        site, base, head_block, page_shell, in_article_ad, esc,
+    )
+    for rel, html_text in calc_pages_out:
+        write(rel, html_text)
+
+
     # ---- 검색 페이지 -----------------------------------------------------
     search_main = (
         '<section class="page-head wrap">\n'
@@ -1111,6 +1125,7 @@ def build() -> int:
         urls.append((post_url(p, site), p["_updated"], "monthly", "0.8"))
     for pg in pages:
         urls.append((f'{base}/{pg["slug"]}/', pg.get("updated", latest_date), "yearly", "0.4"))
+    urls.extend(calc_sitemap)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, lm, cf, pr in urls:
