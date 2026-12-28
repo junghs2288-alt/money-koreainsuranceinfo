@@ -214,6 +214,28 @@
     var outError = document.getElementById('ns-error');
     if (!amountEl || !outMonthly || !outBody) return;
 
+    /* GA4 — 계산기 사용 이벤트(페이지당 1회)와 초기화 이벤트. 실패해도 계산기는 그대로 동작합니다. */
+    var useTracked = false;
+    var lastResetAt = 0;
+    function trackCalc(eventName) {
+      try {
+        if (typeof gtag === 'function') {
+          gtag('event', eventName, { calculator_name: 'net-salary', site_sub: 'money' });
+        }
+      } catch (e) { /* analytics must never break the calculator */ }
+    }
+    function trackUse() {
+      if (useTracked) return;
+      useTracked = true;
+      trackCalc('calculator_use');
+    }
+    function trackReset() {
+      var now = Date.now();
+      if (now - lastResetAt < 1000) return;
+      lastResetAt = now;
+      trackCalc('calculator_reset');
+    }
+
     var modeRadios = form.querySelectorAll('input[name="ns-mode"]');
     var mode = 'annual';
 
@@ -259,7 +281,7 @@
         if (outDeduct) outDeduct.textContent = '—';
         outBody.innerHTML = '';
         if (outNote) outNote.textContent = '';
-        return;
+        return false;
       }
       if (outError) outError.hidden = true;
 
@@ -297,6 +319,7 @@
         outNote.textContent = '세전 월급 ' + fmtWon(res.grossMonthly) + '원 − 공제 합계 ' + fmtWon(res.totalDeductions) +
           '원 = 월 실수령 ' + fmtWon(res.netMonthly) + '원 (연 ' + fmtWon(res.netAnnual) + '원)';
       }
+      return true;
     }
 
     function setMode(next, convert) {
@@ -315,12 +338,12 @@
         : '월급 × 12를 연봉으로 환산해 계산합니다.';
       if (chipsAnnual) chipsAnnual.hidden = next !== 'annual';
       if (chipsMonthly) chipsMonthly.hidden = next !== 'monthly';
-      update();
+      return update();
     }
 
     for (var i = 0; i < modeRadios.length; i++) {
       modeRadios[i].addEventListener('change', function () {
-        setMode(getMode(), true);
+        if (setMode(getMode(), true)) trackUse();
       });
     }
 
@@ -332,15 +355,15 @@
         onPick(btn.getAttribute('data-value'));
       });
     }
-    bindChips(chipsAnnual, function (v) { amountEl.value = v; update(); });
-    bindChips(chipsMonthly, function (v) { amountEl.value = v; update(); });
-    bindChips(chipsNontax, function (v) { if (nontaxEl) nontaxEl.value = v; update(); });
+    bindChips(chipsAnnual, function (v) { amountEl.value = v; if (update()) trackUse(); });
+    bindChips(chipsMonthly, function (v) { amountEl.value = v; if (update()) trackUse(); });
+    bindChips(chipsNontax, function (v) { if (nontaxEl) nontaxEl.value = v; if (update()) trackUse(); });
 
     form.addEventListener('input', function (ev) {
       if (ev.target && ev.target.name === 'ns-mode') return;
-      update();
+      if (update()) trackUse();
     });
-    form.addEventListener('submit', function (ev) { ev.preventDefault(); update(); });
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); if (update()) trackUse(); });
     amountEl.addEventListener('blur', function () {
       var v = parseAmount(amountEl.value);
       amountEl.value = v ? fmt(v) : '';
@@ -359,6 +382,7 @@
         if (depsEl) depsEl.value = '1';
         if (childrenEl) childrenEl.value = '0';
         update();
+        trackReset();
       });
     }
 

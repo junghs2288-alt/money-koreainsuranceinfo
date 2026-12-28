@@ -196,6 +196,28 @@
     var calToday = document.getElementById('cd-cal-today');
     if (!examEl || !outExam || !outReg) return;
 
+    /* GA4 — 계산기 사용 이벤트(페이지당 1회)와 초기화 이벤트. 실패해도 계산기는 그대로 동작합니다. */
+    var useTracked = false;
+    var lastResetAt = 0;
+    function trackCalc(eventName) {
+      try {
+        if (typeof gtag === 'function') {
+          gtag('event', eventName, { calculator_name: 'cert-dday', site_sub: 'money' });
+        }
+      } catch (e) { /* analytics must never break the calculator */ }
+    }
+    function trackUse() {
+      if (useTracked) return;
+      useTracked = true;
+      trackCalc('calculator_use');
+    }
+    function trackReset() {
+      var now = Date.now();
+      if (now - lastResetAt < 1000) return;
+      lastResetAt = now;
+      trackCalc('calculator_reset');
+    }
+
     var today = todayISO();
     var editingId = null;
     var saved = loadSaved();
@@ -319,6 +341,7 @@
       }
 
       renderCalendar();
+      return c.valid;
     }
 
     /* ---- 즐겨찾기 ---- */
@@ -415,6 +438,7 @@
         examEl.focus();
         return;
       }
+      trackUse();
       var item = {
         id: editingId || makeId(),
         name: inp.name.slice(0, 40),
@@ -473,7 +497,7 @@
               if (dailyEl) dailyEl.value = it.dailyMinutes || '';
               editingId = it.id;
               updateSaveButtonLabel();
-              update();
+              if (update()) trackUse();
               flash('일정을 불러왔습니다. 내용을 고치고 "변경 저장"을 누르면 이 일정이 바뀝니다.');
               if (form.scrollIntoView) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
               break;
@@ -566,7 +590,7 @@
         var btn = ev.target.closest ? ev.target.closest('button[data-name]') : null;
         if (!btn) return;
         if (nameEl) nameEl.value = btn.getAttribute('data-name');
-        update();
+        if (update()) trackUse();
       });
     }
     var hourChips = document.getElementById('cd-hour-chips');
@@ -575,7 +599,7 @@
         var btn = ev.target.closest ? ev.target.closest('button[data-hours]') : null;
         if (!btn) return;
         if (hoursEl) hoursEl.value = btn.getAttribute('data-hours');
-        update();
+        if (update()) trackUse();
       });
     }
     var dailyChips = document.getElementById('cd-daily-chips');
@@ -584,13 +608,13 @@
         var btn = ev.target.closest ? ev.target.closest('button[data-minutes]') : null;
         if (!btn) return;
         if (dailyEl) dailyEl.value = btn.getAttribute('data-minutes');
-        update();
+        if (update()) trackUse();
       });
     }
 
     form.addEventListener('input', function (ev) {
       if (ev.target === examEl || ev.target === regEl) { /* keep editingId */ }
-      update();
+      if (update()) trackUse();
     });
     form.addEventListener('submit', function (ev) { ev.preventDefault(); doSave(); });
     if (saveBtn) saveBtn.addEventListener('click', doSave);
@@ -605,6 +629,7 @@
         if (hoursEl) hoursEl.value = hoursEl.getAttribute('data-default') || '40';
         if (dailyEl) dailyEl.value = dailyEl.getAttribute('data-default') || '60';
         update();
+        trackReset();
         flash('입력을 비웠습니다.');
       });
     }
