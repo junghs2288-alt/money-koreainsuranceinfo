@@ -798,7 +798,7 @@ def _pension_timing_main(site: dict, in_article_ad_html: str) -> str:
   </div>
 </section>
 
-<script src="/assets/calculators/pension-timing.js" defer></script>'''
+<script src="/assets/calculators/pension-timing.js?v=20270101" defer></script>'''
     return main
 
 
