@@ -129,6 +129,19 @@
     return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '만 원';
   }
 
+  /* 만원 단위 -> '2억 4,000만 원' 처럼 읽기 쉬운 표기 */
+  function bigWonStr(man) {
+    var neg = man < 0;
+    man = Math.abs(man);
+    var eok = Math.floor(man / 10000 + 1e-9);
+    var rem = Math.round((man - eok * 10000) * 10) / 10;
+    var s;
+    if (eok > 0 && rem > 0) s = eok + '억 ' + manWonStr(rem);
+    else if (eok > 0) s = eok + '억 원';
+    else s = manWonStr(rem);
+    return (neg ? '−' : '') + s;
+  }
+
   function pctStr(rate) {
     return (Math.round(rate * 1000) / 10).toFixed(1) + '%';
   }
@@ -252,15 +265,15 @@
       if (outDiffSub) outDiffSub.textContent = r.monthlyDiff === 0 ? '정상 수령과 같음' : '월 기준 정상 수령 대비';
       if (outBe) outBe.textContent = r.breakEvenText || '—';
       if (outBeSub) outBeSub.textContent = r.breakEvenText ? '정상 수령 누적액을 따라잡는 나이' : '정상 수령과 같음';
-      if (outCum) outCum.textContent = manWonStr(r.cumMine / 10000);
+      if (outCum) outCum.textContent = bigWonStr(r.cumMine);
       if (outCumSub) {
         var sign2 = r.cumDiff > 0 ? '+' : (r.cumDiff < 0 ? '−' : '');
-        outCumSub.textContent = r.compareAge + '세까지 · 정상 수령 ' + manWonStr(r.cumNormal / 10000) + ' 대비 ' + sign2 + manWonStr(Math.abs(r.cumDiff) / 10000);
+        outCumSub.textContent = r.compareAge + '세까지 · 정상 수령 ' + bigWonStr(r.cumNormal) + ' 대비 ' + sign2 + bigWonStr(Math.abs(r.cumDiff));
       }
       if (outBaseLabel) outBaseLabel.textContent = r.normalAge + '세 정상 수령 기준';
       if (outNote) {
         outNote.textContent = '예: ' + r.birthYear + '년생은 ' + r.normalAge + '세가 정상 수령 나이입니다. ' + r.startAge + '세부터 받으면 월 ' +
-          manWonStr(r.monthly) + '을 ' + r.compareAge + '세까지 ' + manWonStr(r.cumMine / 10000) + ' 받습니다. ' +
+          manWonStr(r.monthly) + '을 ' + r.compareAge + '세까지 ' + bigWonStr(r.cumMine) + ' 받습니다. ' +
           (r.breakEvenText ? '정상 수령(' + manWonStr(r.baseMonthly) + ')과 누적액이 같아지는 나이는 ' + r.breakEvenText + '입니다.' : '정상 수령과 월 금액이 같습니다.');
       }
       if (outRows) {
@@ -272,7 +285,7 @@
             '<td class="num">' + pctStr(row.rate) + '</td>' +
             '<td class="num">' + wonStr(row.monthly) + '</td>' +
             '<td class="num">' + (row.breakEven ? fmtAgeMonths(row.breakEven) : '—') + '</td>' +
-            '<td class="num">' + manWonStr(row.cumToCompare / 10000) + '</td></tr>';
+            '<td class="num">' + bigWonStr(row.cumToCompare) + '</td></tr>';
         });
         outRows.innerHTML = html;
       }

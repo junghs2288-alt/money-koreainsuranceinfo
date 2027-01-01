@@ -723,7 +723,7 @@ def _pension_timing_main(site: dict, in_article_ad_html: str) -> str:
       <div><span>지급률</span><strong id="pt-rate">100.0%</strong><small id="pt-rate-sub">감액·가산 없음</small></div>
       <div><span>정상 수령 대비 월 차이</span><strong id="pt-diff">0원</strong><small id="pt-diff-sub">정상 수령과 같음</small></div>
       <div><span>손익분기 나이</span><strong id="pt-be">—</strong><small id="pt-be-sub">정상 수령과 같음</small></div>
-      <div><span>85세까지 누적 수령액</span><strong id="pt-cum">24,000만 원</strong><small id="pt-cum-sub">85세까지 · 정상 수령 24,000만 원 대비 0만 원</small></div>
+      <div><span>85세까지 누적 수령액</span><strong id="pt-cum">2억 4,000만 원</strong><small id="pt-cum-sub">85세까지 · 정상 수령 2억 4,000만 원 대비 0원</small></div>
     </div>
     <p class="calc-note" id="pt-note">출생연도와 수령 시작 나이를 바꾸면 월 연금액과 손익분기 나이가 바로 바뀝니다.</p>
     <div class="table-wrap calc-table-wrap">
@@ -733,9 +733,9 @@ def _pension_timing_main(site: dict, in_article_ad_html: str) -> str:
           <tr><th scope="col">수령 시작</th><th scope="col">구분</th><th scope="col" class="num">지급률</th><th scope="col" class="num">월 연금액</th><th scope="col" class="num">손익분기</th><th scope="col" class="num">85세까지 누적</th></tr>
         </thead>
         <tbody id="pt-rows">
-          <tr><th scope="row">60세</th><td>조기 5년</td><td class="num">70.0%</td><td class="num">700,000원</td><td class="num">76세 8개월</td><td class="num">21,000만 원</td></tr>
-          <tr><th scope="row">65세</th><td>정상</td><td class="num">100.0%</td><td class="num">1,000,000원</td><td class="num">—</td><td class="num">24,000만 원</td></tr>
-          <tr><th scope="row">70세</th><td>연기 5년</td><td class="num">136.0%</td><td class="num">1,360,000원</td><td class="num">83세 11개월</td><td class="num">24,480만 원</td></tr>
+          <tr><th scope="row">60세</th><td>조기 5년</td><td class="num">70.0%</td><td class="num">700,000원</td><td class="num">76세 8개월</td><td class="num">2억 1,000만 원</td></tr>
+          <tr><th scope="row">65세</th><td>정상</td><td class="num">100.0%</td><td class="num">1,000,000원</td><td class="num">—</td><td class="num">2억 4,000만 원</td></tr>
+          <tr><th scope="row">70세</th><td>연기 5년</td><td class="num">136.0%</td><td class="num">1,360,000원</td><td class="num">83세 11개월</td><td class="num">2억 4,480만 원</td></tr>
         </tbody>
       </table>
     </div>
