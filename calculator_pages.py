@@ -10,7 +10,7 @@ GA4·디자인을 유지합니다. 외부 스크립트·서버 호출 없이 100
 
 from __future__ import annotations
 
-CALC_LASTMOD = "2026-12-27"
+CALC_LASTMOD = "2027-01-01"
 
 # ---------------------------------------------------------------------------
 # FAQ (화면 표시 + FAQPage JSON-LD 공용)
@@ -83,6 +83,50 @@ CERT_DDAY_FAQ = [
 ]
 
 
+PENSION_FAQ = [
+    (
+        "조기노령연금은 얼마나 깎이나요?",
+        "정상 지급개시연령보다 1개월 일찍 받을 때마다 0.5%, 1년이면 6%가 평생 감액됩니다. 최대 5년(60개월) 일찍 받으면 "
+        "30%가 깎여 지급률이 70%가 됩니다. 예를 들어 정상 수령액이 월 100만 원이면 60세(1969년생 이후 기준) 조기 수령은 월 70만 원입니다. "
+        "감액률은 부양가족연금액을 뺀 노령연금액에 적용되고, 한 번 정해지면 평생 바뀌지 않습니다(국민연금법 제61조·제63조).",
+    ),
+    (
+        "연기연금은 얼마나 오르나요?",
+        "정상 지급개시연령부터 1개월 늦출 때마다 0.6%, 1년이면 7.2%가 가산됩니다. 최대 5년(60개월) 늦춰 70세에 받으면 "
+        "36%가 올라 지급률이 136%가 됩니다. 월 100만 원이면 월 136만 원입니다. 전부를 연기하거나 50%·60%·70%·80%·90% 중 "
+        "일부만 연기할 수도 있습니다(국민연금법 제62조).",
+    ),
+    (
+        "손익분기 나이는 어떻게 계산되나요?",
+        "조기·연기로 바뀐 월 연금액과 정상 수령액의 누적액이 같아지는 나이입니다. 정상 수령액이 월 100만 원이고 60세부터 "
+        "70%인 70만 원을 받는다면, 60세부터 받은 사람이 65세부터 100만 원 받은 사람을 따라잡는 나이는 (65 − 0.7×60) ÷ (1 − 0.7) "
+        "= 약 76.7세, 즉 76세 8개월입니다. 이 나이보다 오래 살면 조기 수령이, 일찍 생을 마치면 정상 수령의 누적액이 더 큽니다.",
+    ),
+    (
+        "조기노령연금을 받다가 소득이 생기면 어떻게 되나요?",
+        "조기노령연금은 소득이 있는 업무에 종사하지 않는다는 조건이 있어, 소득이 있는 업무를 시작하면 그 기간 동안 지급이 정지됩니다. "
+        "소득 기준은 월평균소득금액이 A값(2026년 3,193,511원)을 넘는지 여부로 판단합니다. 정상 지급개시연령 이후 5년 동안의 "
+        "재직자 감액은 2026년 6월 제도 개선으로 A값+200만 원(2026년 5,193,511원)을 넘는 소득에만 적용됩니다.",
+    ),
+    (
+        "내 노령연금 지급개시연령은 몇 살인가요?",
+        "출생연도에 따라 다릅니다. 1953~1956년생은 61세, 1957~1960년생은 62세, 1961~1964년생은 63세, 1965~1968년생은 64세, "
+        "1969년생 이후는 65세입니다. 조기노령연금은 이 지급개시연령보다 5년 빠른 나이(1969년생 이후는 60세)부터 신청할 수 있습니다.",
+    ),
+    (
+        "부양가족연금도 같이 깎이거나 오르나요?",
+        "아니요. 감액률과 가산율은 부양가족연금액을 뺀 노령연금액에만 적용되고 부양가족연금액은 그대로 더해집니다. "
+        "또한 연기 가산분은 유족연금액 산정에 반영되지 않는 등 유족연금에 미치는 영향이 있을 수 있습니다.",
+    ),
+    (
+        "이 계산기 결과를 실제 신청 금액으로 써도 되나요?",
+        "아니요. 이 계산기는 국민연금공단이 안내하는 감액률·가산율로 만든 참고용 추정치입니다. 실제 금액은 가입기간·평균소득·"
+        "물가변동률·세금·건강보험료에 따라 달라지므로, 국민연금공단(1355)이나 나의 연금 조회·'내 연금 알아보기'에서 본인 "
+        "예상 연금액을 확인한 뒤 이 계산기에 넣어 비교하세요.",
+    ),
+]
+
+
 def _faq_jsonld(faqs: list[tuple[str, str]]) -> dict:
     return {
         "@type": "FAQPage",
@@ -137,6 +181,14 @@ def _hub_main(in_article_ad_html: str) -> str:
         '일일 권장 공부량을 바로 계산하고 즐겨찾기와 달력에 저장합니다.</span>'
         '<span class="calc-tile-more">계산해 보기 <span aria-hidden="true">→</span></span>'
         '</a>'
+        '<a class="calc-tile" href="/calculators/pension-timing/">'
+        '<span class="calc-tile-icon" aria-hidden="true">연</span>'
+        '<span class="calc-tile-kicker">CALCULATOR 03 · 2027</span>'
+        '<strong class="calc-tile-title">국민연금 조기·연기 수령 계산기</strong>'
+        '<span class="calc-tile-desc">출생연도와 예상 월 연금액, 수령 시작 나이를 넣으면 조기 감액(연 6%)·연기 가산(연 7.2%)을 '
+        '반영한 월 연금액과 손익분기 나이를 계산합니다.</span>'
+        '<span class="calc-tile-more">계산해 보기 <span aria-hidden="true">→</span></span>'
+        '</a>'
         '</div>'
     )
     main = (
@@ -159,8 +211,11 @@ def _hub_main(in_article_ad_html: str) -> str:
         '계산 결과는 모의 계산 참고용이며 실제 급여명세서·연말정산 결과와 차이가 날 수 있습니다.</p>\n'
         '    <p>자격증 D-day 계산기는 공식 시험 일정을 제공하지 않습니다. 시행기관 공고를 확인해 시험일과 원서접수 마감일을 '
         '직접 입력하면 접수 D-day·시험 D-day·공부 가능 주수·일일 권장 분량을 계산하고, 즐겨찾기는 지금 브라우저에만 저장합니다.</p>\n'
+        '    <p>국민연금 조기·연기 수령 계산기는 국민연금공단 안내와 국민연금법 제61조·제62조·제63조의 감액률(1개월 0.5%)·'
+        '가산율(1개월 0.6%)과 출생연도별 지급개시연령을 씁니다. 물가변동률·세금·건강보험료는 반영하지 않은 참고용 추정치입니다.</p>\n'
         '    <h2>함께 보면 좋은 글</h2>\n'
         '    <ul>'
+        '<li><a href="/posts/national-pension-early-and-deferred-calculation-guide/">국민연금 조기노령연금 감액률과 연기연금 가산율 계산 및 신청 방법</a></li>'
         '<li><a href="/posts/2027-four-insurance-premium-guide/">2027년 4대보험 요율 — 국민연금 5%, 건강보험 동결, 장기요양 13.90%</a></li>'
         '<li><a href="/posts/2027-pension-savings-tax-credit-guide/">연금저축·IRP 900만 원 세액공제, 2027년 청년 16.5%는 누가 받나?</a></li>'
         '<li><a href="/posts/2027-earned-income-tax-credit-guide/">근로장려금·자녀장려금 최대 360만 원, 내 소득으로 받을 수 있을까?</a></li>'
@@ -592,6 +647,165 @@ def _cert_dday_main(site: dict, in_article_ad_html: str) -> str:
 # 조립: build.py 에서 호출
 # ---------------------------------------------------------------------------
 
+# ③ 국민연금 조기·연기 수령 계산기: /calculators/pension-timing/
+# ---------------------------------------------------------------------------
+
+def _pension_timing_main(site: dict, in_article_ad_html: str) -> str:
+    age_options = "".join(
+        f'<option value="{a}"' + (' selected' if a == 65 else '') + '>' +
+        (f'{a}세 — 정상 수령 (100%)' if a == 65 else
+         (f'{a}세 — {65 - a}년 조기 ({100 - (65 - a) * 6}%)' if a < 65 else
+          f'{a}세 — {a - 65}년 연기 ({100 + (a - 65) * 7.2:.1f}%)')) + '</option>'
+        for a in range(60, 71)
+    )
+    main = f'''<section class="page-head wrap">
+  <nav class="breadcrumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">›</span><a href="/calculators/">계산기</a><span aria-hidden="true">›</span><span>국민연금 조기·연기 계산기</span></nav>
+  <p class="eyebrow">CALCULATOR · 2027</p>
+  <h1>국민연금 조기·연기 수령 계산기 — 손익분기 나이</h1>
+  <p class="lede">출생연도와 정상 수령 기준 예상 연금액, 수령 시작 나이를 넣으면 <strong>조기노령연금 감액률(1년 6%)</strong>과 <strong>연기연금 가산율(1년 7.2%)</strong>을 반영한 월 연금액, 정상 수령과 누적액이 역전되는 <strong>손익분기 나이</strong>를 계산합니다. 결과는 100% 브라우저에서만 계산합니다.</p>
+  <p class="count">근거: 국민연금법 제61조·제62조·제63조 · 국민연금공단 안내 · 기준일 2027-01-01</p>
+</section>
+
+<section class="section wrap calc-layout" aria-label="국민연금 수령 시기 계산">
+  <div class="calc-card">
+    <h2>연금 조건 입력</h2>
+    <p class="calc-card-sub">값을 바꾸면 오른쪽 결과와 아래 연령별 표가 바로 다시 계산됩니다.</p>
+    <form class="calc-form" id="pt-form" novalidate>
+      <div class="form-row">
+        <div class="field">
+          <label class="calc-label" for="pt-birth">출생연도</label>
+          <div class="input-wrap">
+            <input id="pt-birth" name="birth" type="number" inputmode="numeric" min="1953" max="2005" step="1" value="1969" aria-describedby="pt-birth-help">
+            <span class="unit">년생</span>
+          </div>
+          <p class="field-help" id="pt-birth-help">출생연도에 따라 정상 지급개시연령(61~65세)이 달라집니다.</p>
+        </div>
+        <div class="field">
+          <label class="calc-label" for="pt-base">정상 수령 기준 월 연금액</label>
+          <div class="input-wrap">
+            <input id="pt-base" name="base" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="pt-base-help">
+            <span class="unit">만 원</span>
+          </div>
+          <p class="field-help" id="pt-base-help">부양가족연금을 뺀 본인 예상 월 연금액입니다. 국민연금공단 '내 연금 알아보기'에서 확인하세요.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="calc-label" for="pt-age">수령 시작 나이</label>
+        <div class="input-wrap">
+          <select id="pt-age" name="age" aria-describedby="pt-age-help">{age_options}</select>
+        </div>
+        <p class="field-help" id="pt-age-help">정상 지급개시연령보다 최대 5년 빠르게(조기) 또는 최대 5년 늦게(연기) 받을 수 있습니다. 출생연도를 바꾸면 목록이 그 연령 기준으로 다시 바뀝니다.</p>
+      </div>
+
+      <div class="field">
+        <label class="calc-label" for="pt-compare">누적 수령액을 비교할 나이</label>
+        <div class="input-wrap">
+          <input id="pt-compare" name="compare" type="number" inputmode="numeric" min="60" max="110" step="1" value="85" aria-describedby="pt-compare-help">
+          <span class="unit">세</span>
+        </div>
+        <p class="field-help" id="pt-compare-help">본인이 생각하는 기대 수명이나 비교하고 싶은 나이를 넣어 보세요. 그 나이까지 받는 누적 연금액을 정상 수령과 비교합니다.</p>
+      </div>
+
+      <div class="calc-actions">
+        <button class="btn" type="submit">계산하기</button>
+        <button class="btn btn-line" type="button" id="pt-reset">초기화</button>
+      </div>
+      <p class="calc-error" id="pt-error" role="alert" hidden>출생연도는 1953~2005년 사이로 입력하세요.</p>
+    </form>
+  </div>
+
+  <div class="calc-card result-card" aria-live="polite" aria-atomic="false">
+    <p class="calc-kicker">수령 시작 나이의 월 연금액</p>
+    <p class="calc-big" id="pt-big">1,000,000원</p>
+    <p class="calc-sub" id="pt-sub">65세 정상 수령 · 정상 65세(100%) 기준 · 지급률 100.0%</p>
+    <div class="calc-facts calc-facts-2">
+      <div><span>지급률</span><strong id="pt-rate">100.0%</strong><small id="pt-rate-sub">감액·가산 없음</small></div>
+      <div><span>정상 수령 대비 월 차이</span><strong id="pt-diff">0원</strong><small id="pt-diff-sub">정상 수령과 같음</small></div>
+      <div><span>손익분기 나이</span><strong id="pt-be">—</strong><small id="pt-be-sub">정상 수령과 같음</small></div>
+      <div><span>85세까지 누적 수령액</span><strong id="pt-cum">24,000만 원</strong><small id="pt-cum-sub">85세까지 · 정상 수령 24,000만 원 대비 0만 원</small></div>
+    </div>
+    <p class="calc-note" id="pt-note">출생연도와 수령 시작 나이를 바꾸면 월 연금액과 손익분기 나이가 바로 바뀝니다.</p>
+    <div class="table-wrap calc-table-wrap">
+      <table class="calc-table">
+        <caption class="sr-only">연령별 지급률·월 연금액·손익분기 나이 비교</caption>
+        <thead>
+          <tr><th scope="col">수령 시작</th><th scope="col">구분</th><th scope="col" class="num">지급률</th><th scope="col" class="num">월 연금액</th><th scope="col" class="num">손익분기</th><th scope="col" class="num">85세까지 누적</th></tr>
+        </thead>
+        <tbody id="pt-rows">
+          <tr><th scope="row">60세</th><td>조기 5년</td><td class="num">70.0%</td><td class="num">700,000원</td><td class="num">76세 8개월</td><td class="num">21,000만 원</td></tr>
+          <tr><th scope="row">65세</th><td>정상</td><td class="num">100.0%</td><td class="num">1,000,000원</td><td class="num">—</td><td class="num">24,000만 원</td></tr>
+          <tr><th scope="row">70세</th><td>연기 5년</td><td class="num">136.0%</td><td class="num">1,360,000원</td><td class="num">83세 11개월</td><td class="num">24,480만 원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="calc-disclaimer">※ 참고용 추정치입니다. 감액률·가산율은 부양가족연금액을 제외한 노령연금액에 적용되며, 물가변동률·소득 활동에 따른 감액·세금·건강보험료·유족연금 영향은 반영하지 않았습니다. 실제 금액은 국민연금공단(1355)에서 확인하세요.</p>
+    <noscript><p class="calc-disclaimer">자바스크립트가 꺼져 있으면 위 표는 1969년생·월 100만 원·정상 65세 기준 예시만 보여 줍니다.</p></noscript>
+  </div>
+</section>
+
+{in_article_ad_html}
+
+<section class="section wrap">
+  <div class="calc-guide">
+    <h2>조기 감액·연기 가산, 공식 비율은 이렇습니다</h2>
+    <p>국민연금 노령연금은 출생연도별 지급개시연령(61~65세)이 되면 받기 시작합니다. 이를 앞당기는 <strong>조기노령연금</strong>은 1개월 빨리 받을 때마다 0.5%(1년 6%)씩 평생 감액되고, 최대 5년 앞당기면 30%가 깎입니다. 반대로 <strong>연기연금</strong>은 1개월 늦출 때마다 0.6%(1년 7.2%)씩 평생 가산되어, 최대 5년 늦춘 70세 수령이면 36%가 오릅니다.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>정상 개시연령 기준</th><th>조기 5년</th><th>조기 3년</th><th>조기 1년</th><th>정상</th><th>연기 1년</th><th>연기 3년</th><th>연기 5년</th></tr></thead>
+        <tbody>
+          <tr><td>지급률</td><td>70.0%</td><td>82.0%</td><td>94.0%</td><td>100.0%</td><td>107.2%</td><td>121.6%</td><td>136.0%</td></tr>
+          <tr><td>월 100만 원 기준</td><td>70만 원</td><td>82만 원</td><td>94만 원</td><td>100만 원</td><td>107.2만 원</td><td>121.6만 원</td><td>136만 원</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>손익분기 나이 — 얼마나 오래 살아야 유리한가</h2>
+    <p>조기 수령은 일찍 받기 시작하지만 매달 적게 받고, 연기 수령은 늦게 시작하지만 매달 많이 받습니다. 두 선택의 누적 수령액이 같아지는 나이가 <strong>손익분기 나이</strong>입니다. 정상 수령액이 월 100만 원(1969년생 이후 65세 기준)일 때, 60세 조기는 월 70만 원을 받으므로 76세 8개월쯤에 격차가 사라지고, 70세 연기는 월 136만 원을 받으므로 83세 11개월쯤에 격차가 사라집니다. 그 나이보다 오래 살면 조기 수령의 누적액이 더 크고, 일찍 생을 마치면 정상·연기 수령이 유리합니다.</p>
+    <p>다만 어느 쪽이 유리한지는 금액만으로 정해지지 않습니다. 조기 수령 중 소득이 있는 업무에 종사하면 지급이 정지될 수 있고, 연기 가산분은 유족연금액에 반영되지 않으며, 연금을 더 받으면 건강보험료와 연금소득세 부담도 달라질 수 있습니다.</p>
+
+    <h2>출생연도별 노령연금 지급개시연령</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>출생연도</th><th>1953~1956</th><th>1957~1960</th><th>1961~1964</th><th>1965~1968</th><th>1969년 이후</th></tr></thead>
+        <tbody>
+          <tr><td>노령연금 개시연령</td><td>61세</td><td>62세</td><td>63세</td><td>64세</td><td>65세</td></tr>
+          <tr><td>조기노령연금 개시연령</td><td>56세</td><td>57세</td><td>58세</td><td>59세</td><td>60세</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>계산에 넣은 기준</h2>
+    <ul>
+      <li><strong>조기 감액</strong>: 1개월당 0.5%(연 6%), 최대 60개월 30% 감액</li>
+      <li><strong>연기 가산</strong>: 1개월당 0.6%(연 7.2%), 최대 60개월 36% 가산</li>
+      <li><strong>적용 범위</strong>: 부양가족연금액을 뺀 노령연금액에 적용. 부양가족연금액은 그대로 더해집니다.</li>
+      <li><strong>빠진 항목</strong>: 매년 물가변동률 조정, 정상 개시연령 이후 5년간의 소득활동 감액, 연금소득세·건강보험료, 유족연금 영향</li>
+    </ul>
+
+    <h2>자주 묻는 질문</h2>
+    {_faq_html(PENSION_FAQ)}
+
+    <div class="sources">
+      <h2>공식 출처</h2>
+      <ul>
+        <li><a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0056M0.do?menuId=MN24001118" target="_blank" rel="noopener noreferrer">국민연금공단 — 노령연금의 종류·연기연금·조기노령연금 안내</a></li>
+        <li><a href="https://www.npsonair.kr/advantages/3553" target="_blank" rel="noopener noreferrer">국민연금 온에어 — 조기노령연금과 연기연금(감액·가산율 안내)</a></li>
+        <li><a href="https://www.law.go.kr/법령/국민연금법" target="_blank" rel="noopener noreferrer">국가법령정보센터 — 국민연금법 제61조·제62조·제63조(조기노령연금·지급 연기·감액)</a></li>
+      </ul>
+    </div>
+    <p class="calc-count">기준일 2027-01-01 · 이 페이지는 일반 정보 안내이며 연금 수급에 대한 공식 자문이 아닙니다. 실제 수령액과 수급 요건은 국민연금공단(1355)에서 확인하세요.</p>
+  </div>
+</section>
+
+<script src="/assets/calculators/pension-timing.js" defer></script>'''
+    return main
+
+
+# ---------------------------------------------------------------------------
+# 페이지 묶음 생성
+# ---------------------------------------------------------------------------
+
 def calculator_pages(site: dict, base: str, head_block, page_shell, in_article_ad, esc):
     """(list[(relpath, html)], list[(loc, lastmod, changefreq, priority)]) 반환."""
     client = site["adsense_client"]
@@ -607,7 +821,7 @@ def calculator_pages(site: dict, base: str, head_block, page_shell, in_article_a
             "@type": "CollectionPage",
             "name": f'무료 계산기 — {site["name"]}',
             "url": hub_url,
-            "description": "2026년 실수령액 계산기와 자격증 시험 D-day·접수 일정 계산기를 모은 무료 계산기 페이지.",
+            "description": "2026년 실수령액 계산기, 자격증 시험 D-day 계산기, 국민연금 조기·연기 수령 손익분기 계산기를 모은 무료 계산기 페이지.",
             "inLanguage": "ko-KR",
             "isPartOf": {"@type": "WebSite", "name": site["name"], "url": base + "/"},
         },
@@ -616,14 +830,15 @@ def calculator_pages(site: dict, base: str, head_block, page_shell, in_article_a
             "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "연봉·월급 실수령액 계산기", "url": f"{base}/calculators/net-salary/"},
                 {"@type": "ListItem", "position": 2, "name": "자격증 시험 D-day·접수 일정 계산기", "url": f"{base}/calculators/cert-dday/"},
+                {"@type": "ListItem", "position": 3, "name": "국민연금 조기·연기 수령 계산기", "url": f"{base}/calculators/pension-timing/"},
             ],
         },
         _breadcrumb_ld(base, [("홈", "/"), ("계산기", "/calculators/")]),
     ]
     hub_head = head_block(
         site,
-        title=f'무료 계산기 — 실수령액·자격증 D-day | {site["name"]}',
-        description="2026년 연봉·월급 실수령액 계산기와 자격증 시험 D-day·접수 일정 계산기. 4대보험 요율과 국세청 간이세액표로 월 실수령액을 계산하고, 시험일·접수 마감일로 공부 계획을 세웁니다.",
+        title=f'무료 계산기 — 실수령액·자격증 D-day·국민연금 수령 시기 | {site["name"]}',
+        description="2026년 연봉·월급 실수령액 계산기, 자격증 시험 D-day 계산기, 국민연금 조기·연기 수령 손익분기 계산기. 4대보험 요율과 국세청 간이세액표로 실수령액을 계산하고, 조기 감액·연기 가산과 손익분기 나이를 바로 확인합니다.",
         canonical=hub_url,
         og_type="website",
         og_image="/assets/images/og-default.jpg",
@@ -696,6 +911,38 @@ def calculator_pages(site: dict, base: str, head_block, page_shell, in_article_a
                       page_shell(site, head_html=cd_head, active="calculators", main_html=_cert_dday_main(site, ad_html))))
     sitemap.append((cd_url, CALC_LASTMOD, "weekly", "0.9"))
 
+    # ---- ③ 국민연금 조기·연기 수령 계산기 /calculators/pension-timing/ ----
+    pt_url = f"{base}/calculators/pension-timing/"
+    pt_ld = [
+        {
+            "@type": "WebApplication",
+            "name": "국민연금 조기·연기 수령 계산기 — 손익분기 나이 (2027)",
+            "url": pt_url,
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Any (웹 브라우저)",
+            "browserRequirements": "JavaScript",
+            "inLanguage": "ko-KR",
+            "isAccessibleForFree": True,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+            "description": "출생연도와 예상 월 연금액, 수령 시작 나이를 넣으면 조기노령연금 감액(1개월 0.5%)·연기연금 가산(1개월 0.6%)을 반영한 월 연금액과 정상 수령 대비 손익분기 나이를 계산합니다.",
+            "publisher": {"@type": "Organization", "name": site["name"], "url": base + "/"},
+        },
+        _breadcrumb_ld(base, [("홈", "/"), ("계산기", "/calculators/"), ("국민연금 조기·연기 계산기", "/calculators/pension-timing/")]),
+        _faq_jsonld(PENSION_FAQ),
+    ]
+    pt_head = head_block(
+        site,
+        title=f'국민연금 조기·연기 수령 계산기 (손익분기 나이, 2027) | {site["name"]}',
+        description="국민연금 조기노령연금 감액률(연 6%)과 연기연금 가산율(연 7.2%)로 수령 시작 나이별 월 연금액과 손익분기 나이를 계산합니다. 출생연도별 지급개시연령과 누적 수령액 비교표 포함.",
+        canonical=pt_url,
+        og_type="website",
+        og_image="/assets/images/og-default.jpg",
+        jsonld=pt_ld,
+    )
+    pages_out.append(("calculators/pension-timing/index.html",
+                      page_shell(site, head_html=pt_head, active="calculators", main_html=_pension_timing_main(site, ad_html))))
+    sitemap.append((pt_url, CALC_LASTMOD, "weekly", "0.9"))
+
     return pages_out, sitemap
 
 
@@ -718,6 +965,13 @@ def home_calc_section() -> str:
         '<span class="calc-tile-kicker">접수·시험 D-day</span>'
         '<strong class="calc-tile-title">자격증 시험 D-day·접수 일정 계산기</strong>'
         '<span class="calc-tile-desc">시험일·접수 마감일을 넣으면 접수 D-day, 시험 D-day, 공부 가능 주수, 일일 권장 공부량을 계산하고 저장합니다.</span>'
+        '<span class="calc-tile-more">계산해 보기 <span aria-hidden="true">→</span></span>'
+        '</a>'
+        '<a class="calc-tile" href="/calculators/pension-timing/">'
+        '<span class="calc-tile-icon" aria-hidden="true">연</span>'
+        '<span class="calc-tile-kicker">2027 · 조기 6% 감액·연기 7.2% 가산</span>'
+        '<strong class="calc-tile-title">국민연금 조기·연기 수령 계산기</strong>'
+        '<span class="calc-tile-desc">출생연도와 예상 월 연금액·수령 나이를 넣으면 월 연금액과 정상 수령 대비 손익분기 나이를 바로 계산합니다.</span>'
         '<span class="calc-tile-more">계산해 보기 <span aria-hidden="true">→</span></span>'
         '</a>'
         '</div>\n'

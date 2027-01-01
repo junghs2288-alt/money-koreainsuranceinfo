@@ -741,3 +741,7 @@ tbody tr:nth-child(even) td { background: #fcfbf7; }
 @media print {
   .calc-form, .calc-actions, .cal-nav, .saved-actions { display: none !important; }
 }
+
+/* 국민연금 조기·연기 수령 계산기 (/calculators/pension-timing/) */
+.calc-table tr.is-current th, .calc-table tr.is-current td { background: var(--green-tint) !important; font-weight: 800; }
+.calc-table td.num, .calc-table th.num { font-variant-numeric: tabular-nums; }

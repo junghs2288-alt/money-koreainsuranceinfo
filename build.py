@@ -398,6 +398,7 @@ def pick_related(post: dict, posts_sorted: list[dict], limit: int = 3) -> list[d
 FOOTER_LINKS = [
     ("/calculators/net-salary/", "실수령액 계산기"),
     ("/calculators/cert-dday/", "자격증 D-day 계산기"),
+    ("/calculators/pension-timing/", "국민연금 수령 계산기"),
     ("/about/", "소개"),
     ("/privacy/", "개인정보처리방침"),
     ("/contact/", "문의"),
